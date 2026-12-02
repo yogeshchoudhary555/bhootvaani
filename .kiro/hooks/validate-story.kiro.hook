@@ -1,0 +1,1 @@
+{"action":{"command":"node scripts/validate-story.js","type":"command"},"description":"On save of story.js, verify graph integrity: all choice targets exist, no dead ends, bilingual narration present, item gates reference known items.","name":"Validate story graph","trigger":{"patterns":["story.js"],"type":"fileSave"}}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BhootVaani — The Ghost Frequency</title>
+<meta name="description" content="A voice-first interactive radio horror drama. Talk to a haunted 1962 frequency; your choices change the haunting.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="stage">
+  <header>
+    <h1>BhootVaani</h1>
+    <p class="tagline">The Ghost Frequency · a voice-first radio horror drama</p>
+    <p class="resurrection">Dead dial-a-story radio, resurrected: speak to the station, and it answers.</p>
+  </header>
+
+  <section class="radio" aria-label="Haunted radio">
+    <div class="radio-top">
+      <span class="brand">13.13&nbsp;MHz</span>
+      <span id="onair" class="onair" aria-live="polite">OFF AIR</span>
+    </div>
+    <div class="dial-wrap">
+      <div class="dial" id="dial" aria-hidden="true">
+        <div class="needle" id="needle"></div>
+        <span class="freq-label" id="freqLabel">88.0</span>
+      </div>
+      <label class="tune-label" for="tune">Tune the dial to 13.13</label>
+      <input type="range" id="tune" min="880" max="1400" value="880" step="1" aria-label="Tune frequency">
+    </div>
+    <div class="controls">
+      <button id="powerBtn" type="button">Power On</button>
+      <button id="voiceBtn" type="button" disabled>🎙 Speak</button>
+      <button id="langBtn" type="button">हिंदी / English</button>
+      <button id="restartBtn" type="button">Restart Night</button>
+    </div>
+    <p id="voiceStatus" class="voice-status" role="status">Power on the radio, then tune to 13.13. Voice works best in Chrome; typing always works.</p>
+  </section>
+
+  <section class="meters" aria-label="Haunting state">
+    <div class="meter"><span>Haunting</span><div class="bar"><div id="hauntingBar"></div></div><b id="hauntingVal">0</b></div>
+    <div class="meter"><span>Meera's trust</span><div class="bar trust"><div id="trustBar"></div></div><b id="trustVal">0</b></div>
+    <div class="inventory"><span>Things you shouldn't have picked up:</span> <b id="inventory">nothing yet</b></div>
+  </section>
+
+  <section class="log" aria-label="Radio logbook">
+    <h2>Radio Logbook</h2>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <section class="choices" aria-label="Your choices">
+    <h2>What do you do?</h2>
+    <div id="choices"></div>
+    <form id="typeForm">
+      <input id="typeInput" type="text" placeholder="…or type / speak your answer (Hindi or English)" autocomplete="off" aria-label="Type your answer">
+      <button type="submit">Say it</button>
+    </form>
+    <p class="hint">Tip: say the highlighted words aloud — “photo”, “chaabi”, “band hai” — the station listens for them.</p>
+  </section>
+
+  <section id="endingCard" class="ending hidden" aria-label="Ending">
+    <h2 id="endingTitle">Ending</h2>
+    <p id="endingText"></p>
+    <button id="againBtn" type="button">Tune in again</button>
+  </section>
+
+  <footer>
+    <p>Built for Kiroween 2026 · Resurrection category · Spec-driven with Kiro (<code>.kiro/</code> in the repo) · Headphones recommended.</p>
+  </footer>
+</main>
+<script src="story.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
